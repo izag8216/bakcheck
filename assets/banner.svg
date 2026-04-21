@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="220" viewBox="0 0 820 220">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="820" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a1628"/>
+      <stop offset="100%" stop-color="#152238"/>
+    </linearGradient>
+    <linearGradient id="shieldGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#0891b2"/>
+    </linearGradient>
+    <linearGradient id="checkGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="820" height="220" fill="url(#bg)" rx="0"/>
+
+  <!-- Subtle grid pattern -->
+  <g opacity="0.04" stroke="#22d3ee" stroke-width="0.5">
+    <line x1="0" y1="44" x2="820" y2="44"/>
+    <line x1="0" y1="88" x2="820" y2="88"/>
+    <line x1="0" y1="132" x2="820" y2="132"/>
+    <line x1="0" y1="176" x2="820" y2="176"/>
+    <line x1="164" y1="0" x2="164" y2="220"/>
+    <line x1="328" y1="0" x2="328" y2="220"/>
+    <line x1="492" y1="0" x2="492" y2="220"/>
+    <line x1="656" y1="0" x2="656" y2="220"/>
+  </g>
+
+  <!-- Shield icon (left side) -->
+  <g transform="translate(80, 55)">
+    <!-- Shield body -->
+    <path d="M50 0 L95 20 L95 65 C95 95 50 115 50 115 C50 115 5 95 5 65 L5 20 Z"
+          fill="url(#shieldGrad)" opacity="0.15" filter="url(#softGlow)"/>
+    <path d="M50 5 L90 23 L90 63 C90 89 50 108 50 108 C50 108 10 89 10 63 L10 23 Z"
+          fill="none" stroke="url(#shieldGrad)" stroke-width="2.5" opacity="0.9"/>
+
+    <!-- Checkmark inside shield -->
+    <path d="M32 55 L45 68 L70 40" fill="none" stroke="url(#checkGrad)"
+          stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+
+    <!-- Scan lines (integrity scan effect) -->
+    <line x1="15" y1="35" x2="85" y2="35" stroke="#22d3ee" stroke-width="1" opacity="0.3">
+      <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2s" repeatCount="indefinite"/>
+    </line>
+    <line x1="15" y1="50" x2="85" y2="50" stroke="#22d3ee" stroke-width="1" opacity="0.3">
+      <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2s" begin="0.7s" repeatCount="indefinite"/>
+    </line>
+    <line x1="15" y1="65" x2="85" y2="65" stroke="#22d3ee" stroke-width="1" opacity="0.3">
+      <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2s" begin="1.4s" repeatCount="indefinite"/>
+    </line>
+  </g>
+
+  <!-- Title -->
+  <text x="220" y="92" font-family="'SF Pro Display', 'Segoe UI', system-ui, sans-serif"
+        font-size="62" font-weight="800" fill="#e0f2fe" letter-spacing="-1">
+    bakcheck
+  </text>
+
+  <!-- Subtitle -->
+  <text x="222" y="128" font-family="'SF Pro Text', 'Segoe UI', system-ui, sans-serif"
+        font-size="18" fill="#94a3b8" letter-spacing="0.5">
+    Backup Integrity Verifier CLI
+  </text>
+
+  <!-- Decorative accent line -->
+  <rect x="222" y="140" width="120" height="2.5" rx="1.25" fill="#22d3ee" opacity="0.6"/>
+
+  <!-- Binary hash decoration (right side) -->
+  <g opacity="0.08" fill="#22d3ee" font-family="'SF Mono', 'Fira Code', monospace" font-size="10">
+    <text x="620" y="60">a3f7c2e9</text>
+    <text x="660" y="76">4b8d1f06</text>
+    <text x="630" y="92">e5a2c8d3</text>
+    <text x="670" y="108">7f0b3e91</text>
+    <text x="640" y="124">2d6c8a4f</text>
+    <text x="660" y="140">9b1e5f37</text>
+    <text x="620" y="156">c4d7a2e8</text>
+    <text x="680" y="172">3f9b0d6c</text>
+  </g>
+
+  <!-- Folder comparison icons (right) -->
+  <g transform="translate(700, 72)" opacity="0.5">
+    <!-- Source folder -->
+    <rect x="0" y="0" width="30" height="22" rx="2" fill="none" stroke="#34d399" stroke-width="1.5"/>
+    <path d="M0 6 L0 3 C0 1.5 1.5 0 3 0 L10 0 L13 6" fill="none" stroke="#34d399" stroke-width="1.5"/>
+
+    <!-- Arrow -->
+    <path d="M38 11 L52 11" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+    <polygon points="52,8 58,11 52,14" fill="#22d3ee"/>
+
+    <!-- Backup folder -->
+    <rect x="64" y="0" width="30" height="22" rx="2" fill="none" stroke="#22d3ee" stroke-width="1.5"/>
+    <path d="M64 6 L64 3 C64 1.5 65.5 0 67 0 L74 0 L77 6" fill="none" stroke="#22d3ee" stroke-width="1.5"/>
+  </g>
+
+  <!-- Bottom accent bar -->
+  <rect x="0" y="216" width="820" height="4" fill="#0891b2" opacity="0.4"/>
+</svg>
